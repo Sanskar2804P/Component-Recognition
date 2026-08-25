@@ -1,0 +1,24 @@
+# Rename this to data.yaml after editing, and place it inside your dataset/ folder
+# (or point to it directly when running train.py)
+
+# Paths (relative to this file, or absolute)
+train: dataset/train/images
+val: dataset/valid/images
+test: dataset/test/images   # optional
+
+# Number of classes - EDIT to match your dataset (open dataset's own data.yaml/README first,
+# eralpozcan/resistor-dataset ships its own class list — copy it here if present)
+nc: 10
+
+# Class names - EDIT these to the actual resistor value/color-band labels in the dataset
+names:
+  0: 10ohm
+  1: 100ohm
+  2: 220ohm
+  3: 330ohm
+  4: 470ohm
+  5: 1kohm
+  6: 2.2kohm
+  7: 4.7kohm
+  8: 10kohm
+  9: 100kohm

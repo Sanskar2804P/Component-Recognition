@@ -1,0 +1,7 @@
+dataset/
+resistor_dataset/
+runs/
+__pycache__/
+*.pyc
+.env
+.vscode/
