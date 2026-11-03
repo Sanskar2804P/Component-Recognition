@@ -10,15 +10,43 @@ test: dataset/test/images   # optional
 # eralpozcan/resistor-dataset ships its own class list — copy it here if present)
 nc: 10
 
-# Class names - EDIT these to the actual resistor value/color-band labels in the dataset
+
 names:
-  0: 10ohm
-  1: 100ohm
-  2: 220ohm
-  3: 330ohm
-  4: 470ohm
-  5: 1kohm
-  6: 2.2kohm
-  7: 4.7kohm
-  8: 10kohm
-  9: 100kohm
+  0: 1K_1-4W
+  1: 1K_2W
+  2: 1M_1-4W
+  3: 2K2_1-4W
+  4: 2R_1W
+  5: 3R9K_1-4W
+  6: 4K7_1-4W
+  7: 5K1_1-4W
+  8: 5K61-4W
+  9: 6R8_1-4W
+  10: 7K5_1-4W
+  11: 8K2_1-4W
+  12: 10_1-4W
+  13: 10R_1W
+  14: 10R_2W
+  15: 11M_1-2W
+  16:  15R_1-4W
+  17: 20K_1-4W
+  18: 22R_1-4W
+  19: 24K-1-2W
+  20: 27R_1W
+  21: 33K_2W
+  22: 56K_1W
+  23: 68K_1W
+  24: 100R_1-4W
+  25: 150R_1-4W
+  26: 150R_1-8W
+  27: 180K_1-2W
+  28: 220K_1-4W
+  29: 220R_2W
+  30: 270K_1-4W
+  31: 330R_1-4W
+  32: 470R_1-4W
+  33: 470R_1W
+  34: 620R_1-4W
+  35: 820R_1-4W 
+  36: 4700 Mohm
+

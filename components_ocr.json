@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.1",
+  "purpose": "OCR lookup catalog for non-resistor components and lab equipment from the supplied inventory notes, with an added capacitor recognized from the user's close-up photo.",
+  "source_note": "The close-up marking is read as 220, 35V, VT. This is most likely a 220 microfarad, 35 volt polarized electrolytic capacitor. VT appears to be a manufacturer or series marking; its meaning is unconfirmed. Verify the physical part and datasheet before circuit use.",
+  "matching_guidance": {
+    "normalize": ["uppercase text", "normalize µ and μ to u", "normalize Ω to ohm", "ignore spaces and common punctuation"],
+    "note": "OCR may return separate text boxes for the capacitance and voltage. The camera script compares each OCR result with catalog aliases and listed values."
+  },
+  "components": [
+    {
+      "category": "capacitor",
+      "name": "220 uF 35 V electrolytic capacitor",
+      "aliases": ["220 uF 35 V", "220uF/35V", "220 35V", "220 35V VT", "220 35 VT", "22035VVT", "220 35"],
+      "ocr_patterns": ["220", "35V", "VT"],
+      "listed_values_as_read": ["220 uF / 35 V (photo marking: 220 35V; VT also visible, meaning unconfirmed)"],
+      "information": "A polarized electrolytic capacitor with a capacitance of 220 microfarads and a maximum rated voltage of 35 volts. It stores electrical charge and is commonly used for supply smoothing, filtering, and energy storage.",
+      "safety_note": "Observe the + and - polarity. Do not exceed 35 V, and discharge it safely before handling. The voltage rating is a maximum rating, not the voltage it produces."
+    },
+    {
+      "category": "inductor",
+      "name": "Inductor",
+      "aliases": ["inductor", "coil", "choke", "22 uH", "47 mH", "10 mH", "4.7 uH", "100 mH", "220 uH", "100 uH", "1 mH", "22 mH", "1 uH", "10 uH", "5.6 mH", "4.7 mH", "5.6 uH", "3.3 uH", "2.2 uH"],
+      "listed_values_as_read": ["22 uH", "47 mH", "10 mH", "4.7 uH", "100 mH", "220 uH", "100 uH", "1 mH", "22 mH", "1 uH", "10 uH", "5.6 mH", "4.7 mH", "5.6 uH", "3.3 uH", "2.2 uH"],
+      "information": "Stores energy in a magnetic field and resists rapid changes in current. Used in filters, converters, oscillators, and chokes.",
+      "safety_note": "Check inductance, current rating, saturation current, and resistance against the circuit requirements."
+    },
+    {
+      "category": "capacitor",
+      "name": "Capacitor",
+      "aliases": ["capacitor", "condenser", "0.047 uF", "0.47 uF", "0.1 uF", "2200 uF", "50 pF", "0.022 uF", "0.22 uF", "100 uF", "470 pF", "1 uF", "22 uF", "6.8 pF", "4.7 pF", "330 uF", "0.001 uF", "47 uF", "100 pF", "33 pF", "0.0067 uF", "0.002 uF"],
+      "listed_values_as_read": ["0.047 uF", "0.47 uF / 100 V", "0.1 uF", "2200 uF / 25 V", "50 pF", "0.022 uF", "0.22 uF", "100 uF", "470 pF", "1 uF", "22 uF", "6.8 pF", "4.7 pF", "0.22 uF / 270 V", "330 uF / 25 V", "0.001 uF", "47 uF / 63 V", "0.001 uF / 100 V", "100 pF", "220 uF / 25 V", "0.33 uF / 100 V", "0.022 uF / 100 V", "33 pF", "0.0067 uF", "0.002 uF"],
+      "information": "Stores electrical energy in an electric field. Common uses include supply decoupling, filtering, timing, and coupling signals.",
+      "unit_help": {"pF": "picofarad", "nF": "nanofarad", "uF": "microfarad", "1000 pF": "1 nF", "1000 nF": "1 uF"},
+      "safety_note": "Observe polarity for electrolytic capacitors, do not exceed the printed voltage rating, and discharge capacitors safely before handling."
+    },
+    {
+      "category": "integrated_circuit",
+      "name": "7805 fixed 5 V linear regulator",
+      "aliases": ["7805", "LM7805", "IC 7805"],
+      "information": "A common positive linear voltage regulator that provides a nominal 5 V output when given a suitable higher input voltage.",
+      "safety_note": "Check exact package, pinout, input/output limits, and heat dissipation in the datasheet."
+    },
+    {
+      "category": "integrated_circuit",
+      "name": "LF398 / LM398 sample-and-hold amplifier (handwriting uncertain)",
+      "aliases": ["LF398", "LM398", "LF 398", "LM 398"],
+      "information": "The handwritten entry appears to read LF398 or LM398. LF398 is a sample-and-hold amplifier used to capture and hold an analog voltage; confirm the exact marking.",
+      "transcription_confidence": "low"
+    },
+    {
+      "category": "integrated_circuit",
+      "name": "LM317 adjustable positive voltage regulator",
+      "aliases": ["LM317", "LM 317"],
+      "information": "An adjustable positive linear voltage regulator. External resistors set the output voltage within the device's specified operating range.",
+      "safety_note": "Check exact datasheet for pinout, limits, current, and thermal requirements."
+    },
+    {
+      "category": "integrated_circuit",
+      "name": "555 timer IC",
+      "aliases": ["555", "NE555", "LM555", "IC 555"],
+      "information": "A timer IC commonly used for one-shot delays or repeated pulses and oscillation."
+    },
+    {
+      "category": "integrated_circuit",
+      "name": "CD4007 CMOS transistor array (verify prefix)",
+      "aliases": ["4007", "CD4007", "IC 4007"],
+      "information": "The note says 4007. CD4007 is a CMOS transistor array useful for logic experiments and simple analog circuits; verify the full chip prefix."
+    },
+    {
+      "category": "integrated_circuit",
+      "name": "LM565 phase-locked loop IC",
+      "aliases": ["LM565", "565", "IC 565"],
+      "information": "A phase-locked-loop IC used in frequency tracking, tone decoding, and related signal-processing circuits."
+    },
+    {
+      "category": "integrated_circuit",
+      "name": "LM356 (handwriting uncertain)",
+      "aliases": ["LM356", "LM 356", "356"],
+      "information": "The handwritten entry appears to read LM356, but the part number is uncertain. Check the package marking before using it.",
+      "transcription_confidence": "low"
+    },
+    {
+      "category": "integrated_circuit",
+      "name": "7905 fixed -5 V linear regulator",
+      "aliases": ["7905", "LM7905", "IC 7905"],
+      "information": "A common negative linear voltage regulator that provides a nominal -5 V output in a suitable circuit.",
+      "safety_note": "Check exact package, pinout, input/output limits, and heat dissipation in the datasheet."
+    },
+    {
+      "category": "digital_logic_ic",
+      "name": "74xx-series digital logic IC",
+      "aliases": ["7400", "7402", "7404", "7408", "7420", "7432", "7483", "7485", "7486", "74086", "74138", "74153", "74193", "74194", "7490", "7491", "7493", "7495"],
+      "listed_part_numbers_as_read": ["7400", "7402", "7404", "7408", "7420", "7432", "7483", "7485", "7486", "74086", "74138", "74153", "74193", "74194", "7490", "7491", "7493", "7495"],
+      "information": "The 74xx family contains many different digital logic functions. The full number and family prefix (such as 74LS or 74HC) identify its function and electrical characteristics.",
+      "safety_note": "Do not infer pinout or supply voltage from '74' alone; match the full chip marking to its datasheet."
+    },
+    {
+      "category": "transistor",
+      "name": "BC548 NPN bipolar transistor",
+      "aliases": ["BC548"],
+      "information": "A general-purpose NPN small-signal transistor often used for low-current switching and amplification.",
+      "safety_note": "Confirm package pinout and device suffix in the datasheet."
+    },
+    {
+      "category": "transistor",
+      "name": "BC557 PNP bipolar transistor",
+      "aliases": ["BC557"],
+      "information": "A general-purpose PNP small-signal transistor often used for low-current switching and amplification.",
+      "safety_note": "Confirm package pinout and device suffix in the datasheet."
+    },
+    {
+      "category": "transistor",
+      "name": "BS170 N-channel MOSFET",
+      "aliases": ["BS170"],
+      "information": "A small N-channel enhancement-mode MOSFET used for low-current switching and electronics experiments.",
+      "safety_note": "Check gate threshold, current limits, and pinout in the exact datasheet."
+    },
+    {
+      "category": "transistor",
+      "name": "2N2222 NPN bipolar transistor",
+      "aliases": ["2N2222", "PN2222"],
+      "information": "A widely used NPN switching and general-purpose transistor.",
+      "safety_note": "2N2222 variants and packages can have different pinouts; check the datasheet."
+    },
+    {
+      "category": "fet",
+      "name": "BFW10 field-effect transistor (verify marking)",
+      "aliases": ["BFW10"],
+      "information": "The note appears to identify a BFW10 field-effect transistor. Confirm exact device type, pinout, and ratings from the package and datasheet.",
+      "transcription_confidence": "medium"
+    },
+    {
+      "category": "potentiometer",
+      "name": "Potentiometer",
+      "aliases": ["500 ohm", "500 Ω", "22k", "22 kOhm", "50k", "50 kOhm", "47k", "47 kOhm", "100k", "100 kOhm", "1M", "1 MOhm"],
+      "listed_values_as_read": ["500 ohm", "22 kOhm", "50 kOhm", "47 kOhm", "100 kOhm", "1 MOhm"],
+      "information": "An adjustable three-terminal component used as a variable voltage divider. Using the wiper and one end can provide variable resistance.",
+      "safety_note": "Check the resistance and power rating before use."
+    },
+    {
+      "category": "diode",
+      "name": "LED, likely 5 mm (handwriting uncertain)",
+      "aliases": ["LED", "5mm LED", "LED 5 mm"],
+      "information": "A light-emitting diode produces light when forward biased. The handwritten size appears to be 5 mm; confirm from the physical part.",
+      "safety_note": "Use a current-limiting resistor and observe polarity."
+    },
+    {
+      "category": "diode",
+      "name": "1N4007 rectifier diode",
+      "aliases": ["1N4007", "IN4007"],
+      "information": "A general-purpose rectifier diode used to convert AC to pulsating DC and to block current in one direction.",
+      "safety_note": "Check polarity and ratings. OCR may confuse the first character I and digit 1."
+    },
+    {
+      "category": "display",
+      "name": "LT543 display (exact type uncertain)",
+      "aliases": ["LT543", "LT 543"],
+      "information": "The note says LT543. Exact display technology and pinout are uncertain; inspect the physical marking and datasheet.",
+      "transcription_confidence": "low"
+    },
+    {
+      "category": "fuse",
+      "name": "Fuse",
+      "aliases": ["500mA", "500 mA fuse", "1A fuse", "2A fuse", "3A fuse"],
+      "listed_ratings_as_read": ["500 mA", "1 A", "2 A", "3 A"],
+      "information": "An overcurrent protection device designed to open the circuit when its current limit is exceeded for long enough.",
+      "safety_note": "Use the specified current, voltage, breaking capacity, and fast/slow-blow type. Do not replace with a higher rating."
+    },
+    {
+      "category": "lab_equipment",
+      "name": "Breadboard",
+      "aliases": ["breadboard", "solderless breadboard"],
+      "information": "A reusable solderless board for prototyping low-voltage circuits. Internal hole connections depend on the board layout."
+    },
+    {
+      "category": "lab_equipment",
+      "name": "Multimeter",
+      "aliases": ["multimeter", "analog multimeter", "digital multimeter"],
+      "information": "A meter for measuring quantities such as voltage, current, and resistance. Select the correct function and range; use the current jack only for current measurements."
+    },
+    {
+      "category": "lab_equipment",
+      "name": "Digital storage oscilloscope / oscilloscope",
+      "aliases": ["DSO", "oscilloscope", "scope"],
+      "information": "Displays voltage versus time to inspect waveforms, timing, noise, and signal levels.",
+      "safety_note": "Check probe attenuation and grounding; many bench scope ground clips are earth-referenced."
+    },
+    {
+      "category": "lab_equipment",
+      "name": "Function generator",
+      "aliases": ["function generator", "signal generator"],
+      "information": "Generates test waveforms such as sine, square, and triangle signals at selected frequencies and amplitudes."
+    },
+    {
+      "category": "lab_equipment",
+      "name": "DC tester (exact instrument unclear)",
+      "aliases": ["DC tester", "analog tester", "digital tester"],
+      "information": "The note appears to mention an analog/digital DC tester. Refer to the instrument labels and manual for its actual functions and input limits.",
+      "transcription_confidence": "low"
+    }
+  ]
+}
